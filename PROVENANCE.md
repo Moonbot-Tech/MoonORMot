@@ -172,3 +172,13 @@ invalid links, cycles and fabricated interior nodes. Focused Win64/Linux control
 and the complete Linux allocator qualification passed. Shared-arena controls also
 passed. This diagnostic-only repair does not change static binaries or claim
 new qualification of unrelated mORMot features.
+
+### Opt-in heap compaction on x86-64 (version 18)
+
+MoonCompiler's Win64 and Linux product profiles expose `Compact` for use at
+application startup. It reduces small-pool refill sizes, releases standby
+mappings, drains deferred releases and returns unused pages during idle time.
+It preserves all sharding and pool owners, including for earlier allocations.
+The allocator entry points keep their previous instructions and relocations.
+The compiler repository contains the cross-thread ownership, page reuse,
+diagnostic and market replay tests in its memory qualification suite.
